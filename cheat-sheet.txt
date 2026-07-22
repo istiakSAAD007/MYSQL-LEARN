@@ -40,3 +40,10 @@ DELETE FROM employees;
 ROLLBACK; (back to the save point)
 
 ======================= Current Date & Time =======================
+CREATE TABLE checkTime(
+	my_date DATE,
+	my_time TIME,
+	date_time DATETIME
+);
+
+INSERT INTO checkTime VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
