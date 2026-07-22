@@ -58,3 +58,20 @@ INSERT INTO checkTime VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
 * ALTER TABLE products ADD CONSTRAINT UNIQUE(product_name); (if we forget to add unique)
 
 INSERT INTO products VALUES (100, "hamburger", 2.78), (101, "fries", 0.80), (102, "ice cream", 0.50), (103, "soda", 0.70);
+
+======================= NOT NULL =======================
+ALTER TABLE products MODIFY price DECIMAL(4, 2) NOT NULL;
+
+======================= CHECK CONSTRAINT =======================
+* CREATE TABLE employees (
+	employee_id INT,
+	first_name VARCHAR(50),
+	last_name VARCHAR(50),
+	hourly_pay DECIMAL(6, 2),
+	hire_date DATE,
+	CONSTRAINT chk_hourly CHECK (hourly_pay >= 10)
+);
+
+ALTER TABLE employees ADD CONSTRAINT chk_hourly CHECK(hourly_pay >= 10) (if you forget about it)
+
+ALTER TABLE employees DROP CHECK chk_hourly
