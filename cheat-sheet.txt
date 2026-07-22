@@ -74,4 +74,11 @@ ALTER TABLE products MODIFY price DECIMAL(4, 2) NOT NULL;
 
 ALTER TABLE employees ADD CONSTRAINT chk_hourly CHECK(hourly_pay >= 10) (if you forget about it)
 
-ALTER TABLE employees DROP CHECK chk_hourly
+ALTER TABLE employees DROP CHECK chk_hourly;
+DELETE FROM products WHERE product_id >= 104;
+
+======================= DEFAULT =======================
+ALTER TABLE products ALTER price SET DEFAULT 0;
+
+INSERT INTO products (product_id, product_name) VALUES (104, "straw"), (105, "napkin"), (106, "fork"), (104, "spoon");
+
