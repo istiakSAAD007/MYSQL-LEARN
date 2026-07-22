@@ -30,4 +30,13 @@ INSERT INTO employees (employee_id, first_name, last_name) VALUES (7, "Patrick",
 * SELECT * FROM employees WHERE hourly_pay >= 15;
 
 ======================= Update & Delete =======================
-* UPDATE employees SET hourly_pay = 10.15 WHERE employee_id = 7
+* UPDATE employees SET hourly_pay = 10.15,  WHERE employee_id = 7
+* DELETE FROM employees WHERE employee_id = 10;
+
+======================= Auto Commit =======================
+SET AUTOCOMMIT = OFF; (turn off auto save)
+COMMIT; (save the state)
+DELETE FROM employees;
+ROLLBACK; (back to the save point)
+
+======================= Current Date & Time =======================
