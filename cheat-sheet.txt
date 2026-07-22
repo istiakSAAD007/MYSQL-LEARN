@@ -47,3 +47,14 @@ CREATE TABLE checkTime(
 );
 
 INSERT INTO checkTime VALUES(CURRENT_DATE(), CURRENT_TIME(), NOW());
+
+======================= Uniqe =======================
+* CREATE TABLE products(
+	product_id INT PRIMARY KEY,
+	product_name VARCHAR(50) UNIQUE,
+	price DECIMAL(4, 2)
+);
+
+* ALTER TABLE products ADD CONSTRAINT UNIQUE(product_name); (if we forget to add unique)
+
+INSERT INTO products VALUES (100, "hamburger", 2.78), (101, "fries", 0.80), (102, "ice cream", 0.50), (103, "soda", 0.70);
