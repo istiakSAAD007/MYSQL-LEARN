@@ -162,3 +162,9 @@ ALTER TABLE transactions DROP CONSTRAINT fk_customer;
 SELECT * FROM transactions INNER JOIN customers ON transactions.customer_id = customers.customer_id;
 --spesific column--
 SELECT transaction_id, amount, first_name, last_name FROM transactions INNER JOIN customers ON transactions.customer_id = customers.customer_id;
+
+
+
+------------------------ Functions ------------------------
+--COUNT, MIN, MAX, AVG, SUM, CONCAT--
+SELECT CONUT(cusomer_id) AS "count" FROM transactions; --where condition if needed--
