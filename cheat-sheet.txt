@@ -121,7 +121,7 @@ ALTER TABLE transactions ADD CONSTRAINT set_primay PRIMARY KEY(transaction_id); 
 
 
 ------------------------ Auto Increment ------------------------
-CREATE TABLE tansactions(
+CREATE TABLE transactions(
 	transaction_id INT PRIMARY KEY AUTO_INCREMENT,
 	amount DECIMAL(7, 2)
 );
@@ -150,16 +150,15 @@ CREATE TABLE transactions(
 	CONSTRAINT fk_customer FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
 );
 
-ALTER TABLE transactions ADD CONSTRAINT fk_customer FOREIGN KEY customers(customer_id);
+ALTER TABLE transactions ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+
 --remove foreign key find the key id first--
 ALTER TABLE transactions DROP FOREIGN KEY fk_customer; --or--
 ALTER TABLE transactions DROP CONSTRAINT fk_customer;
 
 
 ------------------------ Join Table ------------------------
---inner join--
+--inner, right, left join--
 SELECT * FROM transactions INNER JOIN customers ON transactions.customer_id = customers.customer_id;
 --spesific column--
 SELECT transaction_id, amount, first_name, last_name FROM transactions INNER JOIN customers ON transactions.customer_id = customers.customer_id;
-
---left & right join--
