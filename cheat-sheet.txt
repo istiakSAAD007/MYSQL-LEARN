@@ -36,6 +36,7 @@ VALUES (1, "Eugene", "Krabs", 25.50, "2012-04-20"),
 
 INSERT INTO employees (employee_id, first_name, last_name)
 VALUES (6, "Sheldon", "Plankton");
+ALTER TABLE employees ADD job VARCHAR(50) AFTER hourly_pay;
 
 
 
@@ -96,7 +97,7 @@ INSERT INTO employees(
 	employee_id INT PRIMARY KEY,
 	first_name VARCHAR(50),
 	last_name VARCHAR(50),
-	` DECIMAL(6, 2),
+	DECIMAL(6, 2),
 	hire_date DATE,
 	CONSTRAINT chk_pay CHECK (hourly_pay >= 10)
 );
@@ -114,7 +115,8 @@ CREATE TABLE transactions(
 	transaction_id INT PRIMARY KEY,
 	amount DECIMAL(7, 2)
 );
-ALTER TABLE transactions ADD CONSTRAINT set_primay PRIMARY KEY(transaction_id); --if you forgot to add primary key--
+ALTER TABLE transactions
+ADD CONSTRAINT set_primay PRIMARY KEY(transaction_id); --if you forgot to add primary key--
 
 
 
@@ -148,11 +150,13 @@ CREATE TABLE transactions(
 	CONSTRAINT fk_customer FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
 );
 
-ALTER TABLE transactions ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+ALTER TABLE transactions
+ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 
 --remove foreign key find the key id first--
 ALTER TABLE transactions DROP FOREIGN KEY fk_customer; --or--
 ALTER TABLE transactions DROP CONSTRAINT fk_customer;
+
 
 
 ------------------------ Join Table ------------------------
@@ -176,3 +180,74 @@ SELECT * FROM employees WHERE hire_date < "2026-04-27" AND job = "cook";
 SELECT * FROM employees WHERE NOT job = "manager" AND NOT job = "asst. manager";
 SELECT * FROM employees WHERE hire_date BETWEEN "2025-01-01" AND "2026-01-01";
 SELECT * FROM employees WHERE job IN ("cook", "cashier", "janitor");
+
+
+
+------------------------ Wild card ------------------------
+SELECT * FROM employees WHERE first_name LIKE "s%";
+SELECT * FROM employees WHERE last_name LIKE "%s";
+SELECT * FROM employees WHERE hire_date = "2023%";
+-- _oo_ this will look for 4 words start & end with random word --
+SELECT * FROM employees WHERE job LIKE "_cook"; --undershalsh means random character--
+SELECT * FROM employees WHERE hire_date LIKE "____-01-01"
+
+
+
+------------------------ Orders ------------------------
+SELECT * FROM employees ORDER BY last_name DESC; -- ASC --
+SELECT * FROM transactions ORDER BY amount, cusomer_id;
+
+
+
+------------------------ Limit ------------------------
+SELECT * FROM customers LIMIT 4;
+SELECT * FROM customers ORDER BY last_name DESC LIMIT 25, 15;
+
+
+
+------------------------ Union ------------------------
+SELECT * FROM income UNION SELECT * FROM expense; -- UNION ALL allows dupliate --
+
+
+
+------------------------ Self Join ------------------------
+ALTER TABLE customers ADD referral_id INT;
+UPDATE customers SET referral_id = 1 WHERE customer_id = 2; 
+UPDATE customers SET referral_id = 2 WHERE customer_id = 3; 
+UPDATE customers SET referral_id = 2 WHERE customer_id = 4; 
+
+SELECT * FROM customers AS a INNER JOIN customers AS b ON a.referral_id = b.customer_id;
+
+SELECT a.customer_id, a.first_name, a.last_name,
+CONCAT(b.first_name, " ", b.last_name) AS "referred_by"
+FROM customers AS a
+INNER JOIN customers AS b
+ON a.referral_id = b.referral_id;
+
+UPDATE employees
+SET JOB = CASE
+	WHEN employee_id = 1 THEN "manager"
+	WHEN employee_id = 2 THEN "cashier"
+	WHEN employee_id = 3 THEN "cook"
+	WHEN employee_id = 4 THEN "cook"
+	WHEN employee_id = 5 THEN "asst. manager"
+	WHEN employee_id = 6 THEN "janitor"
+END;
+
+SELECT a.first_name, a.last_name, CONCAT(b.first_name, " ", b.last_name) AS "reports to"
+FROM employees AS a INNER JOIN employees AS b
+ON a.supervisor_id = b.employee_id
+
+
+
+------------------------ View ------------------------
+CREATE VIEW employee_attendance AS
+SELECT first_name, last_name
+FROM employees;
+
+SELECT * FROM employee_attendance ORDER BY last_name ASC;
+DROP VIEW employee_attendance;
+
+ALTER TABLE customers ADD COULMN email VARCHAR(50);
+UPDATE customers SET email = "xyz"
+WHERE customer_id = 1;
