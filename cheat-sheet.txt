@@ -258,9 +258,25 @@ WHERE customer_id = 1;
 
 
 ------------------------ Index ------------------------
-SHOW INDEXES FROM customers;
-
 CREATE INDEX last_name_idx
 ON customers(last_name);
 
+CREATE INDEXES last_name_first_name_idx
+ON customers(last_name, first_name);
+
+ALTER TABLE DROP INDEX last_name_idx;
+
 SHOW INDEXES FROM customers;
+
+
+
+------------------------ Sub query ------------------------
+SELECT AVG(hourly_pay) FROM employees;
+
+SELECT first_name, last_name, hourly_pay, (SELECT AVG(hourly_pay) FROM employees) AS avg_pay FROM employees;
+
+SELECT first_name, last_name, hourly_pay FROM employees WHERE hourly_pay > (SELECT AVG(hourly_pay) FROM employees);
+
+SELECT DISTINCT customer_id FROM transactions WHERE customer_id IS NOT NULL;
+
+SELECT first_name, last_name FROM customers WHERE customer_id IN (SELECT DISTINCT customer_id FROM transactions WHERE customer_id IS NOT NULL);
