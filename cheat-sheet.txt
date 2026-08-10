@@ -79,7 +79,10 @@ CREATE TABLE products(
 	price DECIMAL(7, 2)
 );
 
-ALTER TABLE products ADD CONSTRAINT UNIQUE(product_name); --remove duplicate name--
+ALTER TABLE products ADD CONSTRAINT UNIQUE(product_name);
+--remove duplicate name--
+SELECT DISTINCT column_1, column_2 
+FROM table_name;
 
 INSERT INTO products VALUES (100, "hamburger", 2.78),
                             (101, "fries", 0.80),
@@ -251,3 +254,13 @@ DROP VIEW employee_attendance;
 ALTER TABLE customers ADD COULMN email VARCHAR(50);
 UPDATE customers SET email = "xyz"
 WHERE customer_id = 1;
+
+
+
+------------------------ Index ------------------------
+SHOW INDEXES FROM customers;
+
+CREATE INDEX last_name_idx
+ON customers(last_name);
+
+SHOW INDEXES FROM customers;
